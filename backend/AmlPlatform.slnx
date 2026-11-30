@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Aml.Api/Aml.Api.csproj" />
+  <Project Path="Aml.Worker/Aml.Worker.csproj" />
+</Solution>
