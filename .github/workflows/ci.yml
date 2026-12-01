@@ -48,7 +48,7 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Log in to GitHub Container Registry
-        if: github.event_name == 'push' 
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
@@ -59,7 +59,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: backend/Aml.Api
-          push: ${{ github.event_name == 'push' 
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: |
             ${{ env.REGISTRY }}/${{ env.OWNER }}/aml-api:latest
             ${{ env.REGISTRY }}/${{ env.OWNER }}/aml-api:${{ github.sha }}
@@ -68,7 +68,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: backend/Aml.Worker
-          push: ${{ github.event_name == 'push' 
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: |
             ${{ env.REGISTRY }}/${{ env.OWNER }}/aml-worker:latest
             ${{ env.REGISTRY }}/${{ env.OWNER }}/aml-worker:${{ github.sha }}
@@ -77,7 +77,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: frontend
-          push: ${{ github.event_name == 'push' 
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: |
             ${{ env.REGISTRY }}/${{ env.OWNER }}/aml-frontend:latest
             ${{ env.REGISTRY }}/${{ env.OWNER }}/aml-frontend:${{ github.sha }}
